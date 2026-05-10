@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>IIT Madras DeepTech Report</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#f5f7fa;
+      color:#111827;
+      overflow-x:hidden;
+    }
+
+    .container{
+      width:1400px;
+      margin:auto;
+    }
+
+    section{
+      padding:120px 0;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .navbar{
+      height:80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 40px;
+      background:rgba(255,255,255,0.9);
+      border-bottom:1px solid #e5e7eb;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:600;
+      color:#0f172a;
+    }
+
+    .nav-links{
+      display:flex;
+      gap:32px;
+      list-style:none;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:#6b7280;
+      font-size:15px;
+      transition:0.3s ease;
+    }
+
+    .nav-links a:hover{
+      color:#0d4fa8;
+    }
+
+    /* =========================
+       COMMON
+    ========================= */
+
+    .section-label{
+      font-size:14px;
+      letter-spacing:4px;
+      text-transform:uppercase;
+      color:#6e9db8;
+      margin-bottom:24px;
+    }
+
+    .section-title{
+      font-family:'Playfair Display',serif;
+      font-size:82px;
+      line-height:1.05;
+      letter-spacing:-2px;
+      margin-bottom:60px;
+      color:#07111f;
+    }
+
+    .blue{
+      color:#0d4fa8;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      background:linear-gradient(to right,#f7fbff,#eef5ff);
+    }
+
+    .hero-content{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .hero-left{
+      width:58%;
+    }
+
+    .hero-title{
+      font-family:'Playfair Display',serif;
+      font-size:92px;
+      line-height:1.02;
+      letter-spacing:-3px;
+      margin-bottom:32px;
+    }
+
+    .hero-desc{
+      font-size:24px;
+      line-height:1.8;
+      color:#667085;
+      margin-bottom:40px;
+      max-width:760px;
+    }
+
+    .hero-actions{
+      display:flex;
+      align-items:center;
+      gap:24px;
+    }
+
+    .btn{
+      background:#083b8f;
+      color:white;
+      padding:18px 34px;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s ease;
+    }
+
+    .btn:hover{
+      background:#062d6d;
+    }
+
+    .hero-right{
+      width:38%;
+      display:flex;
+      justify-content:center;
+    }
+
+    .art-card{
+      width:500px;
+      height:500px;
+      background:white;
+      border-radius:28px;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,0.08);
+    }
+
+    .shape1{
+      position:absolute;
+      width:450px;
+      height:260px;
+      background:linear-gradient(135deg,#001d72,#0033cc);
+      bottom:40px;
+      left:-40px;
+      border-radius:60% 40% 60% 20%;
+    }
+
+    .shape2{
+      position:absolute;
+      width:400px;
+      height:220px;
+      background:linear-gradient(135deg,#ffffff,#5caeff);
+      bottom:100px;
+      left:90px;
+      border-radius:40% 60% 30% 70%;
+    }
+
+    .shape3{
+      position:absolute;
+      width:220px;
+      height:220px;
+      background:linear-gradient(135deg,#0049a8,#5ab0ff);
+      top:-50px;
+      left:-50px;
+      border-radius:50%;
+    }
+
+    /* =========================
+       STATS
+    ========================= */
+
+    .stats{
+      background:#f1f5f9;
+      border-top:1px solid #e5e7eb;
+      border-bottom:1px solid #e5e7eb;
+      padding:70px 0;
+    }
+
+    .stats-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:40px;
+    }
+
+    .stat h2{
+      font-size:70px;
+      color:#0d4fa8;
+      margin-bottom:10px;
+    }
+
+    .stat p{
+      color:#6b7280;
+      font-size:20px;
+    }
+
+    /* =========================
+       GENERIC CARDS
+    ========================= */
+
+    .cards-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:30px;
+    }
+
+    .card{
+      background:white;
+      border-radius:24px;
+      border:1px solid #e5e7eb;
+      padding:40px;
+      transition:0.3s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+    }
+
+    .card h3{
+      font-family:'Playfair Display',serif;
+      font-size:38px;
+      margin-bottom:20px;
+    }
+
+    .card p{
+      font-size:21px;
+      line-height:1.8;
+      color:#667085;
+    }
+
+    /* =========================
+       EVOLUTION
+    ========================= */
+
+    .evolution-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:24px;
+    }
+
+    .phase-card{
+      background:white;
+      border:1px solid #e5e7eb;
+      border-radius:24px;
+      padding:36px;
+    }
+
+    .phase-card span{
+      display:block;
+      margin-bottom:20px;
+      color:#5d93b4;
+      letter-spacing:2px;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .phase-card h3{
+      font-family:'Playfair Display',serif;
+      font-size:34px;
+      margin-bottom:20px;
+    }
+
+    .phase-card p{
+      color:#6b7280;
+      font-size:20px;
+      line-height:1.7;
+    }
+
+    /* =========================
+       PIPELINE
+    ========================= */
+
+    .pipeline{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:60px;
+      flex-wrap:wrap;
+    }
+
+    .pill{
+      background:#eef2f7;
+      border:1px solid #dbe2ea;
+      padding:16px 28px;
+      border-radius:999px;
+      font-size:20px;
+    }
+
+    .arrow{
+      font-size:26px;
+      color:#7b8794;
+    }
+
+    /* =========================
+       DOMAINS
+    ========================= */
+
+    .domains{
+      background:#00266f;
+      color:white;
+    }
+
+    .domains .section-title{
+      color:white;
+    }
+
+    .domains-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:28px;
+    }
+
+    .domain-card{
+      background:#12367f;
+      border-radius:24px;
+      padding:38px;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .domain-card h3{
+      font-family:'Playfair Display',serif;
+      font-size:36px;
+      margin-bottom:18px;
+    }
+
+    .domain-card p{
+      font-size:20px;
+      line-height:1.8;
+      color:rgba(255,255,255,0.75);
+    }
+
+    /* =========================
+       FUNDING
+    ========================= */
+
+    .funding-layout{
+      display:grid;
+      grid-template-columns:1.1fr 1fr;
+      gap:70px;
+    }
+
+    .funding-big{
+      font-family:'Playfair Display',serif;
+      font-size:62px;
+      line-height:1.2;
+    }
+
+    .funding-cards{
+      display:flex;
+      flex-direction:column;
+      gap:24px;
+    }
+
+    /* =========================
+       ECOSYSTEM
+    ========================= */
+
+    .ecosystem-grid{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .circle{
+      width:300px;
+      height:300px;
+      border-radius:50%;
+      border:1px solid #e5e7eb;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background:white;
+    }
+
+    .circle h3{
+      font-family:'Playfair Display',serif;
+      font-size:42px;
+      margin-bottom:14px;
+    }
+
+    .circle p{
+      color:#7b8794;
+      font-size:18px;
+    }
+
+    /* =========================
+       ADVANTAGES
+    ========================= */
+
+    .advantages-layout{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:120px;
+    }
+
+    .adv-column h4{
+      letter-spacing:3px;
+      color:#6e9db8;
+      margin-bottom:34px;
+    }
+
+    .adv-column ul{
+      list-style:none;
+    }
+
+    .adv-column li{
+      font-size:28px;
+      margin-bottom:26px;
+      position:relative;
+      padding-left:30px;
+    }
+
+    .adv-column li::before{
+      content:'–';
+      position:absolute;
+      left:0;
+      color:#5d93b4;
+    }
+
+    /* =========================
+       FUTURE
+    ========================= */
+
+    .future-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:28px;
+    }
+
+    .future-card{
+      background:white;
+      border:1px solid #e5e7eb;
+      border-radius:24px;
+      padding:38px;
+    }
+
+    .future-card span{
+      display:block;
+      margin-bottom:22px;
+      color:#6e9db8;
+      font-weight:600;
+    }
+
+    .future-card h3{
+      font-family:'Playfair Display',serif;
+      font-size:38px;
+      margin-bottom:18px;
+    }
+
+    .future-card p{
+      font-size:20px;
+      line-height:1.8;
+      color:#667085;
+    }
+
+    /* =========================
+       CONCLUSION
+    ========================= */
+
+    .conclusion{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      padding-top:120px;
+    }
+
+    .conclusion-content{
+      max-width:1200px;
+      margin:auto;
+      text-align:center;
+      padding:120px 0;
+    }
+
+    .conclusion h1{
+      font-family:'Playfair Display',serif;
+      font-size:92px;
+      line-height:1.15;
+      letter-spacing:-2px;
+    }
+
+    .thankyou{
+      margin-top:60px;
+      font-size:26px;
+      color:#7b8794;
+    }
+
+    .footer{
+      border-top:1px solid #dfe5eb;
+      padding:30px 40px;
+      display:flex;
+      justify-content:space-between;
+      color:#7b8794;
+      font-size:20px;
+    }
+/* =========================
+   CHARTS
+========================= */
+
+.chart-box{
+  background:white;
+  border:1px solid #e5e7eb;
+  border-radius:28px;
+  padding:40px;
+  margin-top:40px;
+}
+  </style>
+
+</head>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<body>
+
+  <!-- NAVBAR -->
+
+  <header class="navbar">
+
+    <div class="logo">IITM · DeepTech</div>
+
+    <ul class="nav-links">
+      <li><a href="#part1">Summary</a></li>
+      <li><a href="#part2">Evolution</a></li>
+      <li><a href="#part3">Pipeline</a></li>
+      <li><a href="#part4">Domains</a></li>
+      <li><a href="#part5">Capital</a></li>
+      <li><a href="#part6">Model</a></li>
+      <li><a href="#part8">Outlook</a></li>
+    </ul>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container hero-content">
+
+      <div class="hero-left">
+
+        <p class="section-label">A Strategic Report</p>
+
+        <h1 class="hero-title">
+          From Campus<br>
+          to Capital.<br>
+          <span class="blue">IIT Madras</span> as<br>
+          India's DeepTech<br>
+          Epicentre.
+        </h1>
+
+        <p class="hero-desc">
+          How a single institution turned research into a national engine —
+          500+ startups, ₹70,000 Cr+ in portfolio value, and a tightly integrated lab-to-market pipeline anchoring India's deep technology future.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#" class="btn">Read the report</a>
+          <span>By Hamna Rahim</span>
+        </div>
+
+      </div>
+
+      <div class="hero-right">
+
+        <div class="art-card">
+          <div class="shape1"></div>
+          <div class="shape2"></div>
+          <div class="shape3"></div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STATS -->
+
+  <section class="stats">
+
+    <div class="container stats-grid">
+
+      <div class="stat">
+        <h2>500+</h2>
+        <p>Startups incubated</p>
+      </div>
+
+      <div class="stat">
+        <h2>₹70,000 Cr+</h2>
+        <p>Portfolio valuation</p>
+      </div>
+
+      <div class="stat">
+        <h2>100+</h2>
+        <p>Annual launches</p>
+      </div>
+
+      <div class="stat">
+        <h2>#1</h2>
+        <p>Academic startup hub in India</p>
+      </div>
+
+    </div>
+
+  </section>
+<!-- STARTUP GROWTH CHART -->
+
+<section>
+
+  <div class="container">
+
+    <p class="section-label">GROWTH ANALYTICS</p>
+
+    <h2 class="section-title">
+      Startup Growth Trajectory
+    </h2>
+
+    <div class="chart-box">
+      <canvas id="startupGrowthChart"></canvas>
+    </div>
+
+  </div>
+
+</section>
+  <!-- PART 01 -->
+
+  <section id="part1">
+
+    <div class="container">
+
+      <p class="section-label">PART 01</p>
+
+      <h2 class="section-title">Executive Summary</h2>
+
+      <div class="cards-grid">
+
+        <div class="card">
+          <h3>DeepTech Leadership</h3>
+          <p>IIT Madras has incubated 500+ startups with portfolio valuation exceeding ₹70,000 crore.</p>
+        </div>
+
+        <div class="card">
+          <h3>Why DeepTech Matters</h3>
+          <p>DeepTech drives national competitiveness and India's technological sovereignty.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PART 02 -->
+
+  <section id="part2">
+
+    <div class="container">
+
+      <p class="section-label">PART 02</p>
+
+      <h2 class="section-title">Strategic Evolution</h2>
+
+      <div class="evolution-grid">
+
+        <div class="phase-card">
+          <span>PHASE 01</span>
+          <h3>Academic Excellence</h3>
+          <p>A foundation of rigorous engineering and science.</p>
+        </div>
+
+        <div class="phase-card">
+          <span>PHASE 02</span>
+          <h3>Research Expansion</h3>
+          <p>Deep sustained investment in long-horizon R&D.</p>
+        </div>
+
+        <div class="phase-card">
+          <span>PHASE 03</span>
+          <h3>Startup Incubation</h3>
+          <p>Translating discovery into commercial ventures.</p>
+        </div>
+
+        <div class="phase-card">
+          <span>PHASE 04</span>
+          <h3>DeepTech Leadership</h3>
+          <p>Anchoring India's frontier technology agenda.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PART 03 -->
+
+  <section id="part3">
+
+    <div class="container">
+
+      <p class="section-label">PART 03</p>
+
+      <h2 class="section-title">
+        Research to<br>
+        Commercialization
+      </h2>
+
+      <div class="pipeline">
+
+        <div class="pill">Research</div>
+        <div class="arrow">→</div>
+
+        <div class="pill">Patent</div>
+        <div class="arrow">→</div>
+
+        <div class="pill">Prototype</div>
+        <div class="arrow">→</div>
+
+        <div class="pill">Startup</div>
+        <div class="arrow">→</div>
+
+        <div class="pill">Funding</div>
+        <div class="arrow">→</div>
+
+        <div class="pill">Scale</div>
+
+      </div>
+
+      <div class="cards-grid">
+
+        <div class="card">
+          <h3>High Patent Output</h3>
+          <p>A consistent flow of protected innovation from labs to market.</p>
+        </div>
+
+        <div class="card">
+          <h3>Industry Collaboration</h3>
+          <p>Deep ties with industry ensure relevance and rapid adoption.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+<!-- =========================
+     PART 04 : DEEPTECH DOMAINS
+========================= -->
+
+<section class="domains" id="part4">
+
+  <div class="container">
+
+    <p class="section-label">PART 04</p>
+
+    <h2 class="section-title">
+      DeepTech Domains
+    </h2>
+
+    <div class="domains-grid">
+
+      <div class="domain-card">
+        <h3>Artificial Intelligence</h3>
+        <p>AI & ML systems built for national-scale deployment.</p>
+      </div>
+
+      <div class="domain-card">
+        <h3>Semiconductors</h3>
+        <p>Indigenous SHAKTI processors and silicon innovation.</p>
+      </div>
+
+      <div class="domain-card">
+        <h3>Space Technology</h3>
+        <p>Launch systems, propulsion, and orbital applications.</p>
+      </div>
+
+      <div class="domain-card">
+        <h3>Climate & Sustainability</h3>
+        <p>Energy, materials, and decarbonization technology.</p>
+      </div>
+
+      <div class="domain-card">
+        <h3>HealthTech</h3>
+        <p>Medical devices, diagnostics, and biotech innovation.</p>
+      </div>
+
+      <div class="domain-card">
+        <h3>Cross-Domain Synergy</h3>
+        <p>Integrated R&D enabling cross-pollination between sectors.</p>
+      </div>
+
+    </div>
+
+  </div>
+<div class="chart-box" style="margin-top:70px;">
+   <canvas id="domainRadarChart"></canvas>
+</div>
+</section>
+
+
+
+<!-- =========================
+     PART 05 : FUNDING
+========================= -->
+
+<section id="part5">
+
+  <div class="container">
+
+    <p class="section-label">PART 05</p>
+
+    <h2 class="section-title">
+      Funding & Capital<br>
+      Infrastructure
+    </h2>
+
+    <div class="funding-layout">
+
+      <div>
+
+        <p class="funding-big">
+          Capital removes the single biggest barrier in DeepTech —
+          <span class="blue">the long gestation cycle.</span>
+        </p>
+
+      </div>
+
+      <div class="funding-cards">
+
+        <div class="card">
+          <h3>Dedicated DeepTech Funds</h3>
+          <p>Purpose-built capital pools for science-led ventures.</p>
+        </div>
+
+        <div class="card">
+          <h3>Rising VC Interest</h3>
+          <p>Growing institutional appetite for frontier technology.</p>
+        </div>
+
+        <div class="card">
+          <h3>Government Backing</h3>
+          <p>Policy and grants supporting long development horizons.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+<div class="chart-box" style="margin-top:60px;">
+   <canvas id="fundingChart"></canvas>
+</div>
+</section>
+
+
+
+<!-- =========================
+     PART 06 : ECOSYSTEM MODEL
+========================= -->
+
+<section id="part6">
+
+  <div class="container">
+
+    <p class="section-label">PART 06</p>
+
+    <h2 class="section-title">
+      The Ecosystem Model
+    </h2>
+
+    <div class="ecosystem-grid">
+
+      <div class="circle">
+        <h3>Academia</h3>
+        <p>Research & talent</p>
+      </div>
+
+      <div class="circle">
+        <h3>Industry</h3>
+        <p>Application & funding</p>
+      </div>
+
+      <div class="circle">
+        <h3>Government</h3>
+        <p>Policy & support</p>
+      </div>
+
+      <div class="circle">
+        <h3>Startups</h3>
+        <p>Execution & scaling</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================
+     PART 07 : ADVANTAGES
+========================= -->
+
+<section id="part7">
+
+  <div class="container">
+
+    <p class="section-label">PART 07</p>
+
+    <h2 class="section-title">
+      Advantages & Challenges
+    </h2>
+
+    <div class="advantages-layout">
+
+      <div class="adv-column">
+
+        <h4>COMPETITIVE EDGE</h4>
+
+        <ul>
+          <li>DeepTech specialization at scale</li>
+          <li>Robust incubation infrastructure</li>
+          <li>Industry-aligned research agenda</li>
+          <li>Early focus on commercialization</li>
+        </ul>
+
+      </div>
+
+      <div class="adv-column">
+
+        <h4>PERSISTENT CHALLENGES</h4>
+
+        <ul>
+          <li>High capital intensity</li>
+          <li>Long development cycles</li>
+          <li>Talent retention in India</li>
+          <li>Scaling hardware innovation</li>
+        </ul>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- =========================
+     PART 08 : FUTURE OUTLOOK
+========================= -->
+
+<section id="part8">
+
+  <div class="container">
+
+    <p class="section-label">PART 08</p>
+
+    <h2 class="section-title">
+      Future Outlook
+    </h2>
+
+    <div class="future-grid">
+
+      <div class="future-card">
+        <span>01</span>
+        <h3>Global Expansion</h3>
+        <p>Partnerships with global universities and labs.</p>
+      </div>
+
+      <div class="future-card">
+        <span>02</span>
+        <h3>Capital Scaling</h3>
+        <p>Larger, longer-horizon DeepTech-focused funds.</p>
+      </div>
+
+      <div class="future-card">
+        <span>03</span>
+        <h3>Talent Retention</h3>
+        <p>Incentives for researchers and founders.</p>
+      </div>
+
+      <div class="future-card">
+        <span>04</span>
+        <h3>Infrastructure</h3>
+        <p>Advanced labs and shared testing facilities.</p>
+      </div>
+
+    </div>
+
+  </div>
+<div class="chart-box" style="margin-top:70px;">
+   <canvas id="futureChart"></canvas>
+</div>
+</section>
+
+
+
+<!-- =========================
+     FINAL CONCLUSION
+========================= -->
+
+<section class="conclusion">
+
+  <div class="conclusion-content">
+
+    <h1>
+      IIT Madras is positioned to
+      anchor <span class="blue">India's DeepTech</span>
+      leadership — on the global stage.
+    </h1>
+
+    <p class="thankyou">
+      Thank you.
+    </p>
+
+  </div>
+
+  <div class="footer">
+
+    <p>
+      From Campus to Capital · A Strategic Report
+    </p>
+
+    <p>
+      Presented by Hamna Rahim
+    </p>
+
+  </div>
+
+</section>
+<script>
+
+const startupCtx =
+document.getElementById('startupGrowthChart');
+
+new Chart(startupCtx, {
+
+  type:'line',
+
+  data:{
+    labels:[
+      '2018',
+      '2019',
+      '2020',
+      '2021',
+      '2022',
+      '2023'
+    ],
+
+    datasets:[{
+      label:'Startups',
+      data:[120,180,250,340,420,510],
+
+      borderColor:'#0d4fa8',
+      backgroundColor:'rgba(13,79,168,0.12)',
+
+      fill:true,
+      tension:0.4,
+      borderWidth:4,
+      pointRadius:5
+    }]
+  },
+
+  options:{
+    responsive:true,
+
+    plugins:{
+      legend:{
+        display:false
+      }
+    }
+  }
+
+});
+
+</script>
+<script>
+
+const fundingCtx =
+document.getElementById('fundingChart');
+
+new Chart(fundingCtx, {
+
+  type:'bar',
+
+  data:{
+    labels:[
+      '2019',
+      '2020',
+      '2021',
+      '2022',
+      '2023'
+    ],
+
+    datasets:[{
+      label:'Funding',
+
+      data:[
+        50,
+        120,
+        260,
+        420,
+        700
+      ],
+
+      backgroundColor:[
+        '#0d4fa8',
+        '#1e5bc6',
+        '#2d6de0',
+        '#4b84f1',
+        '#76a7ff'
+      ],
+
+      borderRadius:10
+    }]
+  },
+
+  options:{
+    responsive:true,
+
+    plugins:{
+      legend:{
+        display:false
+      }
+    }
+  }
+
+});
+
+</script>
+<script>
+
+const radarCtx =
+document.getElementById('domainRadarChart');
+
+new Chart(radarCtx, {
+
+  type:'radar',
+
+  data:{
+    labels:[
+      'AI',
+      'Semiconductor',
+      'Climate',
+      'Space',
+      'HealthTech',
+      'Robotics'
+    ],
+
+    datasets:[{
+
+      label:'DeepTech Strength',
+
+      data:[
+        95,
+        88,
+        82,
+        75,
+        80,
+        70
+      ],
+
+      backgroundColor:'rgba(13,79,168,0.2)',
+      borderColor:'#0d4fa8',
+      borderWidth:3
+
+    }]
+  },
+
+  options:{
+    responsive:true,
+
+    scales:{
+      r:{
+        suggestedMin:0,
+        suggestedMax:100
+      }
+    }
+  }
+
+});
+
+</script>
+<script>
+
+const futureCtx =
+document.getElementById('futureChart');
+
+new Chart(futureCtx, {
+
+  type:'line',
+
+  data:{
+    labels:[
+      '2025',
+      '2026',
+      '2027',
+      '2028',
+      '2029',
+      '2030'
+    ],
+
+    datasets:[{
+
+      label:'Projected Growth',
+
+      data:[
+        100,
+        180,
+        300,
+        460,
+        650,
+        900
+      ],
+
+      borderColor:'#0d4fa8',
+      backgroundColor:'rgba(13,79,168,0.1)',
+
+      fill:true,
+      tension:0.4,
+      borderWidth:4
+    }]
+  },
+
+  options:{
+    responsive:true,
+
+    plugins:{
+      legend:{
+        display:false
+      }
+    }
+  }
+
+});
+
+</script>
+</body>
+</html>
